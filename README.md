@@ -52,6 +52,28 @@ Health is available at `GET /actuator/health`. The stateless MCP endpoint is
 provided by Spring AI and exposes `start_sdlc_workflow`, `get_sdlc_workflow`, and
 `decide_sdlc_workflow`.
 
+### Analyze an open-source issue
+
+The contribution analyzer is read-only. It fetches public issue metadata,
+repository metadata, the README, and GitHub-discovered contribution guidelines;
+then returns readiness, blockers, warnings, and a contribution brief.
+
+```bash
+curl -s http://localhost:8080/api/v1/contributions/analyze \
+  -H 'Content-Type: application/json' \
+  -d '{"issueUrl":"https://github.com/owner/repository/issues/123"}'
+```
+
+Public repositories work without credentials. Set `GITHUB_TOKEN` to increase the
+GitHub API rate limit; the token only needs read access for this release. The MCP
+server exposes the same capability as `analyze_public_github_issue`.
+
+Analysis metrics are available through Actuator:
+
+- `devagent.contribution.analyses`
+- `devagent.contribution.analysis.failures`
+- `devagent.contribution.analysis.duration`
+
 ## Repository map
 
 - `agent` — pluggable role workers; deterministic by default
@@ -60,6 +82,7 @@ provided by Spring AI and exposes `start_sdlc_workflow`, `get_sdlc_workflow`, an
 - `events` — Kafka or local audit publisher
 - `api` / `mcp` — REST and Model Context Protocol entry points
 - [`docs/architecture.md`](docs/architecture.md) — trust boundaries and roadmap
+- [`docs/benchmark.md`](docs/benchmark.md) — reproducible measurement protocol
 
 ## Engineering choices
 
@@ -73,4 +96,3 @@ provided by Spring AI and exposes `start_sdlc_workflow`, `get_sdlc_workflow`, an
 ## License
 
 MIT
-
