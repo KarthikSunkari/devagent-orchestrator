@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: devagent-orchestrator
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:devagent;MODE=PostgreSQL;DB_CLOSE_DELAY=-1}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  ai:
+    mcp:
+      server:
+        name: devagent-tools
+        version: 0.1.0
+        type: SYNC
+        protocol: STATELESS
+
+devagent:
+  kafka:
+    enabled: ${DEVAGENT_KAFKA_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
