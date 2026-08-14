@@ -52,4 +52,3 @@ class ContributionAnalyzerTest {
                         "https://github.com/acme/widgets/blob/main/CONTRIBUTING.md", "Run the tests.")));
     }
 }
-

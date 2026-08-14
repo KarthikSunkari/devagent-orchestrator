@@ -43,4 +43,3 @@ public class ContributionController {
 
     public record AnalyzeRequest(@NotBlank @Size(max = 500) String issueUrl) {}
 }
-

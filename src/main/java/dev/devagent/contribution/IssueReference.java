@@ -40,4 +40,3 @@ public record IssueReference(String owner, String repository, int number, URI ur
         public InvalidIssueUrlException(String message) { super(message); }
     }
 }
-

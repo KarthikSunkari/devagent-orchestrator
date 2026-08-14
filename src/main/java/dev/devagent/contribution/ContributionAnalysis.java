@@ -36,4 +36,3 @@ public record ContributionAnalysis(
             List<String> recommendedActions,
             List<String> validationPlan) {}
 }
-

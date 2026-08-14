@@ -46,4 +46,3 @@ public interface GitHubIssueReader {
         public GitHubUnavailableException(String message, Throwable cause) { super(message, cause); }
     }
 }
-

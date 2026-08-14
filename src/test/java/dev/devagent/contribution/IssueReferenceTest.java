@@ -26,4 +26,3 @@ class IssueReferenceTest {
                 .isInstanceOf(IssueReference.InvalidIssueUrlException.class);
     }
 }
-
