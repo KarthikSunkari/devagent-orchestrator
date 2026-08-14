@@ -20,6 +20,9 @@ spring:
         protocol: STATELESS
 
 devagent:
+  github:
+    api-url: ${GITHUB_API_URL:https://api.github.com}
+    token: ${GITHUB_TOKEN:}
   kafka:
     enabled: ${DEVAGENT_KAFKA_ENABLED:false}
 
@@ -28,4 +31,3 @@ management:
     web:
       exposure:
         include: health,info,metrics
-
