@@ -48,3 +48,9 @@ Capture screenshots only from reproducible state:
 The current analyzer exposes Micrometer counters and duration timers under the
 `devagent.contribution` namespace. Patch, validation, review, and publication
 metrics will be added with those workflow stages.
+
+## Recorded live validations
+
+- [2026-09-04 public issue analyzer validation](evidence/live-validation-2026-09-04.md):
+  one unauthenticated request against `langgraph4j/langgraph4j#326`, including
+  the captured classification, client timing, and server-side Micrometer metric.
