@@ -1,0 +1,56 @@
+{
+  "run": {
+    "timestamp": "2026-09-04T23:27:02.441074Z",
+    "sourceCommit": "b45bed6337430b6ad139c206772b8f6c32674b70",
+    "artifactSha256": "2c01e820f8dff24ef8cabd4c4a1441b2b305d5790aa45f05a74d3bdd693b6145",
+    "java": "OpenJDK 17.0.17",
+    "springBoot": "4.1.0",
+    "operatingSystem": "macOS 14.6.1 arm64",
+    "database": "H2 in-memory default profile",
+    "githubAuthentication": "unauthenticated",
+    "clientTimeTotalSeconds": 1.600283
+  },
+  "analysis": {
+    "issueUrl": "https://github.com/langgraph4j/langgraph4j/issues/326",
+    "repository": "langgraph4j/langgraph4j",
+    "issueNumber": 326,
+    "issueTitle": "Cannot clear appender channel in subgraph when resuming from parent graph",
+    "issueState": "closed",
+    "labels": [],
+    "repositorySummary": {
+      "defaultBranch": "main",
+      "primaryLanguage": "Java",
+      "license": "MIT",
+      "stars": 1974,
+      "forks": 278,
+      "contributingGuideUrl": ""
+    },
+    "readiness": "NOT_ACTIONABLE",
+    "readinessScore": 10,
+    "blockers": [
+      "The issue is not open."
+    ],
+    "warnings": [
+      "The issue is already assigned to: bsorrentino",
+      "No repository contribution guide was discovered."
+    ],
+    "recommendedActions": [
+      "Do not begin implementation until the blocking conditions are resolved."
+    ],
+    "analyzedAt": "2026-09-04T23:27:02.441074Z"
+  },
+  "metrics": {
+    "duration": {
+      "name": "devagent.contribution.analysis.duration",
+      "baseUnit": "seconds",
+      "count": 1,
+      "totalTime": 1.466023792,
+      "max": 1.466023792
+    },
+    "analyses": {
+      "name": "devagent.contribution.analyses",
+      "readiness": "NOT_ACTIONABLE",
+      "count": 1
+    }
+  }
+}
