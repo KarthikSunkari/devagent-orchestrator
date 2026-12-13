@@ -74,15 +74,26 @@ Analysis metrics are available through Actuator:
 - `devagent.contribution.analysis.failures`
 - `devagent.contribution.analysis.duration`
 
+## Evaluations
+
+The security gate is measured, not asserted. `./mvnw test` runs a labeled
+48-case dataset (24 risky, 24 safe, split dev/holdout) through the agents and
+writes precision, recall, false-positive rate, output validity and latency to
+`target/eval/security-report.md`; CI fails if the default security agent regresses.
+On the holdout split the original keyword check caught 1 of 12 risky cases. See
+[`docs/evals.md`](docs/evals.md) for the method, results and why the policy
+agent's holdout score is not yet a blind result.
+
 ## Repository map
 
-- `agent` — pluggable role workers; deterministic by default
+- `agent` — pluggable role workers; deterministic by default, with a category-based security policy agent
 - `orchestration` — LangGraph4j state and graph
 - `domain` — durable workflow aggregate and optimistic lock
 - `events` — Kafka or local audit publisher
 - `api` / `mcp` — REST and Model Context Protocol entry points
 - [`docs/architecture.md`](docs/architecture.md) — trust boundaries and roadmap
 - [`docs/benchmark.md`](docs/benchmark.md) — reproducible measurement protocol
+- [`docs/evals.md`](docs/evals.md) — security agent evaluation harness and results
 
 ## Engineering choices
 

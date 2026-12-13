@@ -27,8 +27,17 @@ public class DeterministicAgentWorkers {
                 """.formatted(request.issueTitle(), oneLine(request.architecturePlan())));
     }
 
+    /** Default security worker: category-based policy rules, measured by the eval harness. */
     @Bean
     public AgentWorker securityAgent() {
+        return new PolicySecurityAgent();
+    }
+
+    /**
+     * The original keyword check, kept as the evaluation baseline so improvements are
+     * measured against it on the same dataset. Not registered as a bean.
+     */
+    public AgentWorker keywordBaselineSecurityAgent() {
         return worker(AgentRole.SECURITY, request -> {
             String material = (request.issueBody() + " " + request.patchProposal()).toLowerCase();
             boolean risky = material.contains("password") || material.contains("secret")
